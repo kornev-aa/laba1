@@ -1,0 +1,32 @@
+openapi: 3.0.0
+info:
+  title: Messages API
+  description: API для работы с сообщениями
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+    description: Local server
+paths:
+  /api/messages:
+    get:
+      summary: Получить все сообщения
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+    post:
+      summary: Создать новое сообщение
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: string
+      responses:
+        '201':
+          description: Сообщение создано
