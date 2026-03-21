@@ -5,6 +5,7 @@ import "database/sql"
 type Repository interface {
     SaveMessage(text string) error
     GetMessages() ([]string, error)
+    DeleteMessage(id int) error
 }
 
 type SQLiteRepo struct {
@@ -30,4 +31,9 @@ func (r *SQLiteRepo) GetMessages() ([]string, error) {
         messages = append(messages, text)
     }
     return messages, nil
+}
+
+func (r *SQLiteRepo) DeleteMessage(id int) error {
+    _, err := r.DB.Exec("DELETE FROM messages WHERE id = ?", id)
+    return err
 }

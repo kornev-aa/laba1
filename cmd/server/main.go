@@ -43,6 +43,7 @@ func main() {
     r.Route("/api", func(r chi.Router) {
         r.Get("/messages", handler.GetMessages)
         r.Post("/messages", handler.CreateMessage)
+        r.Delete("/messages/{id}", handler.DeleteMessage)
     })
 
     log.Printf("Server starting on :%s", cfg.Port)
